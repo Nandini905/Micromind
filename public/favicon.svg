@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>The Economic Times</title>
+  <defs>
+    <linearGradient id="et-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ef2448"/>
+      <stop offset="1" stop-color="#bb002d"/>
+    </linearGradient>
+    <filter id="et-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#8d1631" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <rect x="7" y="9" width="50" height="46" rx="10" fill="url(#et-red)" filter="url(#et-shadow)"/>
+  <text x="32" y="40" fill="#fff" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" letter-spacing="-1">ET</text>
+</svg>
