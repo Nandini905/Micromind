@@ -1,0 +1,31 @@
+name: Technical evidence
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Engine tests
+        run: |
+          set -o pipefail
+          node --test tests/engines.test.js | tee tests-evidence.txt
+      - name: Production build
+        run: |
+          set -o pipefail
+          npm run build | tee build-evidence.txt
+          test -s dist/index.html
+          du -sh dist | tee -a build-evidence.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: technical-evidence
+          path: |
+            tests-evidence.txt
+            build-evidence.txt
